@@ -32,7 +32,7 @@ ABOUT_ME_URI = _about_me_uri()
 
 
 def switcher_btn(num, label, active, dark=True):
-    W, H = 228, 38
+    W, H = 158, 32
     if active:
         bg = '#10b981' if dark else '#0f172a'
         bd = '#10b981' if dark else '#0f172a'
@@ -49,11 +49,11 @@ def switcher_btn(num, label, active, dark=True):
         tag_fg = '#64748b'
     return (
         HDR.format(w=W, h=H) +
-        f'<rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="10" fill="{bg}" stroke="{bd}" stroke-width="1.5"/>'
-        f'<rect x="10" y="9" width="28" height="20" rx="6" fill="{tag_bg}"/>'
-        f'<text x="24" y="23" text-anchor="middle" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{tag_fg}">{num}</text>'
-        f'<circle cx="49" cy="19" r="3" fill="{dot}"/>'
-        f'<text x="60" y="23" font-family="{MONO}" font-size="11" font-weight="700" letter-spacing="1.2" fill="{fg}">{label}</text>'
+        f'<rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="8" fill="{bg}" stroke="{bd}" stroke-width="1.4"/>'
+        f'<rect x="7" y="6" width="24" height="20" rx="5" fill="{tag_bg}"/>'
+        f'<text x="19" y="19.5" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="700" fill="{tag_fg}">{num}</text>'
+        f'<circle cx="39" cy="16" r="2.5" fill="{dot}"/>'
+        f'<text x="48" y="19.5" font-family="{MONO}" font-size="10" font-weight="700" letter-spacing=".8" fill="{fg}">{label}</text>'
         '</svg>'
     )
 
