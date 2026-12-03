@@ -1,0 +1,40 @@
+name: Update Year in Profile README
+
+on:
+  schedule:
+    - cron: '5 0 1 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-year:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Regenerate Design 01 & Design 02 SVGs
+        run: |
+          cp README.md README.md.bak
+          python3 build.py
+          python3 make_mobile_lite.py
+          python3 build_v2.py
+          mv README.md.bak README.md
+          git checkout -- assets/dark/metrics.svg assets/dark/metrics.mobile.svg assets/light/metrics.svg assets/light/metrics.mobile.svg
+          rm -f assets/dark/contact.svg assets/dark/contact.mobile.svg assets/light/contact.svg assets/light/contact.mobile.svg
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update profile year to $(date +%Y)"
+            git push
+          fi
