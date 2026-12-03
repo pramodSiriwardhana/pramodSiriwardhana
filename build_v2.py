@@ -164,11 +164,11 @@ def switcher_block(active_design):
     return (
         f'<a href="README.md"><picture>'
         f'<source media="(prefers-color-scheme: light)" srcset="assets/v2/light/btn-d1-{d1}.svg">'
-        f'<img src="assets/v2/dark/btn-d1-{d1}.svg" alt="Design 01 — Cyber Neon" />'
+        f'<img src="assets/v2/dark/btn-d1-{d1}.svg" alt="Design 01 — Cyber Neon" width="158" height="32" />'
         f'</picture></a> '
         f'<a href="README.v2.md"><picture>'
         f'<source media="(prefers-color-scheme: light)" srcset="assets/v2/light/btn-d2-{d2}.svg">'
-        f'<img src="assets/v2/dark/btn-d2-{d2}.svg" alt="Design 02 — Minimal Spec" />'
+        f'<img src="assets/v2/dark/btn-d2-{d2}.svg" alt="Design 02 — Minimal Spec" width="158" height="32" />'
         f'</picture></a>'
     )
 
