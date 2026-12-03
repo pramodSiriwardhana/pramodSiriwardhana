@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="README.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/v2/light/btn-d1-active.svg"><img src="assets/v2/dark/btn-d1-active.svg" alt="Design 01 — Cyber Neon" /></picture></a> <a href="README.v2.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/v2/light/btn-d2-idle.svg"><img src="assets/v2/dark/btn-d2-idle.svg" alt="Design 02 — Studio Bento" /></picture></a>
+<a href="README.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/v2/light/btn-d1-active.svg"><img src="assets/v2/dark/btn-d1-active.svg" alt="Design 01 — Cyber Neon" /></picture></a> <a href="README.v2.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/v2/light/btn-d2-idle.svg"><img src="assets/v2/dark/btn-d2-idle.svg" alt="Design 02 — Minimal Spec" /></picture></a>
 
 <picture>
   <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/light/header.mobile.svg">
