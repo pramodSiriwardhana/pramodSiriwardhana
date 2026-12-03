@@ -5,6 +5,7 @@ Run:  python3 build.py
 Out:  README.md  +  assets/dark/*.svg  +  assets/light/*.svg
       (each SVG has a desktop version and a *.mobile.svg version)
 """
+import base64
 import os
 
 MONO = "'SF Mono','JetBrains Mono',Menlo,Consolas,'Courier New',monospace"
@@ -66,6 +67,15 @@ def typing(t, lines, x, ytxt, W, fs, ch, cy, chh, cw=3):
     return out
 
 
+def _about_me_data_uri():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'about_me.gif')
+    with open(path, 'rb') as fh:
+        return 'data:image/gif;base64,' + base64.b64encode(fh.read()).decode('ascii')
+
+
+ABOUT_ME_URI = _about_me_data_uri()
+
+
 # ---------------------------------------------------------------- HERO
 def hero(t, m=False):
     C, V, P = t['cyan'], t['violet'], t['pink']
@@ -97,12 +107,8 @@ def hero(t, m=False):
                  'Software Engineering Undergraduate @ NIBM']
         s += typing(t, lines, 70, 222, 640, 24, 190, 198, 44, 3).replace('height="28"', 'height="28"')
         s += f'''<text x="70" y="292" font-family="{MONO}" font-size="13" letter-spacing="3" fill="{t["t5"]}">SRI LANKA   ·   HND – NIBM   ·   WEB   ·   MOBILE   ·   AI</text>
-<g transform="translate(1010,170)"><circle r="150" fill="url(#orb)" opacity=".9"/>
-<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/><circle r="125" stroke="{V}" stroke-opacity=".35" stroke-dasharray="3 9" stroke-width="1.5"/><circle cx="125" r="6" fill="{P}"/></g>
-<g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="26s" repeatCount="indefinite"/><circle r="92" stroke="{C}" stroke-opacity=".45" stroke-dasharray="28 14" stroke-width="1.5"/><circle cx="-92" r="5" fill="{C}"/></g>
-<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/><circle r="58" stroke="{t["th"]}" stroke-opacity=".25" stroke-width="1"/><circle cy="-58" r="4" fill="{t["th"]}"/></g>
-<circle r="44" fill="{t["page"]}" stroke="url(#g)" stroke-width="2"/>
-<text y="13" text-anchor="middle" font-family="{MONO}" font-size="34" font-weight="700" fill="url(#g)">&lt;/&gt;</text></g>
+<circle cx="1010" cy="170" r="150" fill="url(#orb)" opacity=".75"/>
+<image href="{ABOUT_ME_URI}" x="885" y="45" width="250" height="250" preserveAspectRatio="xMidYMid meet"/>
 </svg>'''
         return s
     # ---- mobile
@@ -117,10 +123,8 @@ def hero(t, m=False):
 <rect width="400" height="290" fill="url(#gl2)"><animate attributeName="opacity" values="1;.55;1" dur="7s" repeatCount="indefinite"/></rect>
 <rect y="286" width="400" height="4" fill="url(#g)"/></g>
 <rect x=".75" y=".75" width="398.5" height="288.5" rx="19.5" stroke="{t["line"]}" stroke-width="1.5"/>
-<g transform="translate(345,58)" opacity=".75"><circle r="44" fill="url(#orb)"/>
-<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/><circle r="40" stroke="{V}" stroke-opacity=".4" stroke-dasharray="3 7" stroke-width="1.2"/><circle cx="40" r="3.5" fill="{P}"/></g>
-<g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="20s" repeatCount="indefinite"/><circle r="27" stroke="{C}" stroke-opacity=".5" stroke-width="1.2"/><circle cx="-27" r="3" fill="{C}"/></g>
-<text y="6" text-anchor="middle" font-family="{MONO}" font-size="16" font-weight="700" fill="url(#g)">&lt;/&gt;</text></g>
+<circle cx="340" cy="60" r="44" fill="url(#orb)" opacity=".75"/>
+<image href="{ABOUT_ME_URI}" x="298" y="18" width="84" height="84" preserveAspectRatio="xMidYMid meet"/>
 <rect x="28" y="28" width="228" height="26" rx="13" fill="#22c55e" fill-opacity=".08" stroke="#22c55e" stroke-opacity=".4"/>
 <circle cx="44" cy="41" r="4" fill="#22c55e"><animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite"/></circle>
 <text x="58" y="45" font-family="{MONO}" font-size="10.5" letter-spacing="1.5" fill="{t["green"]}">OPEN TO FREELANCE · 2026</text>
