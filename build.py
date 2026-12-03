@@ -260,6 +260,7 @@ CATS = [
     ('BACKEND', [('Node.js', '#4ade80'), ('NestJS', '#e0234e'), ('Python', '#4b8bbe'), ('Java', '#ed8b00'), ('PHP', '#8892bf')]),
     ('MOBILE', [('Kotlin', '#a78bfa'), ('Android Native', '#3ddc84'), ('Jetpack Compose', '#4285f4'), ('Flutter', '#54c5f8'), ('Dart', '#40c4ff')]),
     ('DATABASE &amp; CLOUD STORAGE', [('PostgreSQL', '#5b8def'), ('MongoDB', '#47a248'), ('MySQL', '#4f9ad1'), ('Oracle DB', '#f80000'), ('Cloudflare R2', '#f38020')]),
+    ('AI &amp; ML', [('Scikit-Learn', '#f7931e'), ('Random Forest', '#10b981'), ('Pandas', '#818cf8'), ('NumPy', '#4dabcf'), ('Feature Engineering', '#a78bfa'), ('Flask ML APIs', '#22d3ee')]),
     ('TOOLS', [('Git', '#f05032'), ('GitHub', '#e6edf3'), ('VS Code', '#007acc'), ('Postman', '#ff6c37'),
                ('ngrok', '#38bdf8'), ('Vercel', '#ffffff'), ('Netlify', '#00c7b7'), ('Linux', '#fcc624')]),
     ('ROADMAP', [('Adv. PostgreSQL', '#5b8def'), ('Cloud Arch', '#38bdf8'), ('Microservices', '#a78bfa')])]
