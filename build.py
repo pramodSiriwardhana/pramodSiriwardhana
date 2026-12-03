@@ -6,7 +6,10 @@ Out:  README.md  +  assets/dark/*.svg  +  assets/light/*.svg
       (each SVG has a desktop version and a *.mobile.svg version)
 """
 import base64
+from datetime import datetime
 import os
+
+YEAR = datetime.now().year
 
 MONO = "'SF Mono','JetBrains Mono',Menlo,Consolas,'Courier New',monospace"
 SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
@@ -100,7 +103,7 @@ def hero(t, m=False):
 <rect x=".75" y=".75" width="1198.5" height="338.5" rx="25.5" stroke="{t["line"]}" stroke-width="1.5"/>
 <rect x="70" y="52" width="292" height="34" rx="17" fill="#22c55e" fill-opacity=".08" stroke="#22c55e" stroke-opacity=".4"/>
 <circle cx="92" cy="69" r="5" fill="#22c55e"><animate attributeName="r" values="4;6.5;4" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.4;1" dur="2s" repeatCount="indefinite"/></circle>
-<text x="110" y="74" font-family="{MONO}" font-size="13" letter-spacing="2" fill="{t["green"]}">OPEN TO FREELANCE · 2026</text>
+<text x="110" y="74" font-family="{MONO}" font-size="13" letter-spacing="2" fill="{t["green"]}">OPEN TO FREELANCE · {YEAR}</text>
 <text x="70" y="168" font-family="{SANS}" font-size="70" font-weight="800" letter-spacing="-1.5" fill="url(#nm)">Pramod Siriwardhana</text>
 '''
         lines = ['Full-Stack  ·  Mobile  ·  AI/ML Engineer', 'Building scalable products, idea to deployment',
@@ -127,7 +130,7 @@ def hero(t, m=False):
 <image href="{ABOUT_ME_URI}" x="298" y="18" width="84" height="84" preserveAspectRatio="xMidYMid meet"/>
 <rect x="28" y="28" width="228" height="26" rx="13" fill="#22c55e" fill-opacity=".08" stroke="#22c55e" stroke-opacity=".4"/>
 <circle cx="44" cy="41" r="4" fill="#22c55e"><animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite"/></circle>
-<text x="58" y="45" font-family="{MONO}" font-size="10.5" letter-spacing="1.5" fill="{t["green"]}">OPEN TO FREELANCE · 2026</text>
+<text x="58" y="45" font-family="{MONO}" font-size="10.5" letter-spacing="1.5" fill="{t["green"]}">OPEN TO FREELANCE · {YEAR}</text>
 <text x="28" y="108" font-family="{SANS}" font-size="46" font-weight="800" letter-spacing="-1" fill="url(#nm)">Pramod</text>
 <text x="28" y="156" font-family="{SANS}" font-size="46" font-weight="800" letter-spacing="-1" fill="url(#nm)">Siriwardhana</text>
 '''
@@ -441,12 +444,12 @@ def footer(t, m=False):
     if not m:
         return (HDR.format(w=1000, h=70) + g + '<rect y="10" width="1000" height="2" fill="url(#g)"/>'
                 f'<text x="500" y="42" text-anchor="middle" font-family="{MONO}" font-size="12.5" letter-spacing="3.5" fill="{t["t5"]}">BUILD WITH PURPOSE  ·  DEVELOP WITH CONSISTENCY  ·  KEEP LEARNING</text>'
-                f'<text x="500" y="62" text-anchor="middle" font-family="{MONO}" font-size="11" letter-spacing="2" fill="{t["t6"]}">© 2026 PRAMOD SIRIWARDHANA</text></svg>')
+                f'<text x="500" y="62" text-anchor="middle" font-family="{MONO}" font-size="11" letter-spacing="2" fill="{t["t6"]}">© {YEAR} PRAMOD SIRIWARDHANA</text></svg>')
     return (HDR.format(w=400, h=104) + g + '<rect y="8" width="400" height="2" fill="url(#g)"/>'
             f'<text x="200" y="34" text-anchor="middle" font-family="{MONO}" font-size="10" letter-spacing="2.5" fill="{t["t5"]}">BUILD WITH PURPOSE</text>'
             f'<text x="200" y="52" text-anchor="middle" font-family="{MONO}" font-size="10" letter-spacing="2.5" fill="{t["t5"]}">DEVELOP WITH CONSISTENCY</text>'
             f'<text x="200" y="70" text-anchor="middle" font-family="{MONO}" font-size="10" letter-spacing="2.5" fill="{t["t5"]}">KEEP LEARNING</text>'
-            f'<text x="200" y="94" text-anchor="middle" font-family="{MONO}" font-size="9.5" letter-spacing="2" fill="{t["t6"]}">© 2026 PRAMOD SIRIWARDHANA</text></svg>')
+            f'<text x="200" y="94" text-anchor="middle" font-family="{MONO}" font-size="9.5" letter-spacing="2" fill="{t["t6"]}">© {YEAR} PRAMOD SIRIWARDHANA</text></svg>')
 
 
 ASSETS = {

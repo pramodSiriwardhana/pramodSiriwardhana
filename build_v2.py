@@ -5,7 +5,10 @@ Run:  python build_v2.py
 Out:  README.v2.md + assets/v2/dark/*.svg + assets/v2/light/*.svg
 """
 import base64
+from datetime import datetime
 import os
+
+YEAR = datetime.now().year
 
 MONO = "'SF Mono','JetBrains Mono',Menlo,Consolas,'Courier New',monospace"
 SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
@@ -88,7 +91,7 @@ def sheet(t, m=False):
             f'<stop offset="0" stop-color="{t["acc"]}"/><stop offset="1" stop-color="{t["ok"]}"/></linearGradient></defs>'
             # Top minimal status line (no box)
             f'<circle cx="10" cy="20" r="4" fill="{t["ok"]}"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle>'
-            f'<text x="24" y="24" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="2" fill="{t["t3"]}">AVAILABLE FOR FREELANCE · 2026</text>'
+            f'<text x="24" y="24" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="2" fill="{t["t3"]}">AVAILABLE FOR FREELANCE · {YEAR}</text>'
             f'<text x="990" y="24" text-anchor="end" font-family="{MONO}" font-size="11" letter-spacing="1.5" fill="{t["t4"]}">KANDY, LK  ·  HND @ NIBM</text>'
             f'<line x1="0" y1="38" x2="{W}" y2="38" stroke="{t["line"]}"/>'
             # Hero typography (pure floating, zero cards)
@@ -127,7 +130,7 @@ def sheet(t, m=False):
         f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0">'
         f'<stop offset="0" stop-color="{t["acc"]}"/><stop offset="1" stop-color="{t["ok"]}"/></linearGradient></defs>'
         f'<circle cx="8" cy="18" r="3.5" fill="{t["ok"]}"/>'
-        f'<text x="20" y="22" font-family="{MONO}" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="{t["t3"]}">FREELANCE · 2026</text>'
+        f'<text x="20" y="22" font-family="{MONO}" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="{t["t3"]}">FREELANCE · {YEAR}</text>'
         f'<text x="396" y="22" text-anchor="end" font-family="{MONO}" font-size="9" fill="{t["t4"]}">KANDY · NIBM</text>'
         f'<line x1="0" y1="34" x2="{W}" y2="34" stroke="{t["line"]}"/>'
         f'<image href="{ABOUT_ME_URI}" x="304" y="46" width="90" height="90" preserveAspectRatio="xMidYMid meet"/>'
