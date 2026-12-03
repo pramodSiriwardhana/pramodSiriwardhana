@@ -255,13 +255,14 @@ def about(t, m=False):
 
 # ---------------------------------------------------------------- STACK
 CATS = [
-    ('FRONTEND', [('React', '#61dafb'), ('Next.js', '#ffffff'), ('TypeScript', '#3178c6'), ('JavaScript', '#f7df1e'),
-                  ('Tailwind CSS', '#06b6d4'), ('HTML5', '#e34f26'), ('CSS3', '#1572b6')]),
+    ('FRONTEND', [('React', '#61dafb'), ('Next.js', '#ffffff'), ('Three.js', '#ffffff'), ('React Three Fiber', '#61dafb'),
+                  ('TypeScript', '#3178c6'), ('JavaScript', '#f7df1e'), ('Tailwind CSS', '#06b6d4'), ('HTML5', '#e34f26'), ('CSS3', '#1572b6')]),
     ('BACKEND', [('Node.js', '#4ade80'), ('NestJS', '#e0234e'), ('Python', '#4b8bbe'), ('Java', '#ed8b00'), ('PHP', '#8892bf')]),
-    ('MOBILE', [('Kotlin', '#a78bfa'), ('Jetpack Compose', '#4285f4'), ('Flutter', '#54c5f8'), ('Dart', '#40c4ff')]),
-    ('DATA', [('PostgreSQL', '#5b8def'), ('MongoDB', '#47a248'), ('MySQL', '#4f9ad1'), ('Oracle DB', '#f80000')]),
-    ('TOOLS', [('Git', '#f05032'), ('GitHub', '#e6edf3'), ('Postman', '#ff6c37'), ('Linux', '#fcc624'),
-               ('Vercel', '#ffffff'), ('Netlify', '#00c7b7')])]
+    ('MOBILE', [('Kotlin', '#a78bfa'), ('Android Native', '#3ddc84'), ('Jetpack Compose', '#4285f4'), ('Flutter', '#54c5f8'), ('Dart', '#40c4ff')]),
+    ('DATABASE &amp; CLOUD STORAGE', [('PostgreSQL', '#5b8def'), ('MongoDB', '#47a248'), ('MySQL', '#4f9ad1'), ('Oracle DB', '#f80000'), ('Cloudflare R2', '#f38020')]),
+    ('TOOLS', [('Git', '#f05032'), ('GitHub', '#e6edf3'), ('VS Code', '#007acc'), ('Postman', '#ff6c37'),
+               ('ngrok', '#38bdf8'), ('Vercel', '#ffffff'), ('Netlify', '#00c7b7'), ('Linux', '#fcc624')]),
+    ('ROADMAP', [('Adv. PostgreSQL', '#5b8def'), ('Cloud Arch', '#38bdf8'), ('Microservices', '#a78bfa')])]
 
 
 def pill(t, x, y, w, name, col, delay, dx, dy, tx, ty, fs, h, dr, dR):
@@ -275,20 +276,28 @@ def pill(t, x, y, w, name, col, delay, dx, dy, tx, ty, fs, h, dr, dR):
 
 def stack(t, m=False):
     if not m:
-        s = HDR.format(w=1000, h=354) + f'<rect x=".5" y=".5" width="999" height="353" rx="18" fill="{t["bg"]}" stroke="{t["line"]}"/>\n'
-        d = .15
+        body, y, d = '', 27, .15
         for ci, (cat, items) in enumerate(CATS):
-            oy = 66 * ci
-            s += f'<text x="30" y="{50 + oy}.0" font-family="{MONO}" font-size="13" font-weight="700" letter-spacing="3" fill="{t["t5"]}">{cat}</text>\n'
-            x = 172.0
+            if cat == 'DATABASE &amp; CLOUD STORAGE':
+                body += (f'<text x="30" y="{y + 15}.0" font-family="{MONO}" font-size="12" font-weight="700" letter-spacing="2.5" fill="{t["t5"]}">DATABASE &amp;</text>\n'
+                         f'<text x="30" y="{y + 32}.0" font-family="{MONO}" font-size="12" font-weight="700" letter-spacing="2.5" fill="{t["t5"]}">CLOUD STORAGE</text>\n')
+            else:
+                body += f'<text x="30" y="{y + 23}.0" font-family="{MONO}" font-size="13" font-weight="700" letter-spacing="3" fill="{t["t5"]}">{cat}</text>\n'
+            py, x = y, 200.0
             for name, col in items:
                 w = round(len(name) * 8.4 + 42, 1)
-                s += pill(t, x, 27 + oy, w, name, col, d, 17, 18, 30, 23, 14, 36, 5, 9)
+                if x + w > 972:
+                    x, py = 200.0, py + 44
+                body += pill(t, x, py, w, name, col, d, 17, 18, 30, 23, 14, 36, 5, 9)
                 x += w + 10
                 d += .07
-            if ci < 4:
-                s += f'<line x1="28" x2="972" y1="{78 + oy}" y2="{78 + oy}" stroke="{t["line"]}" stroke-dasharray="2 6"/>\n'
-        return s + '</svg>'
+            end = py + 36
+            if ci < len(CATS) - 1:
+                body += f'<line x1="28" x2="972" y1="{end + 15}" y2="{end + 15}" stroke="{t["line"]}" stroke-dasharray="2 6"/>\n'
+                y = end + 30
+            else:
+                H = end + 27
+        return (HDR.format(w=1000, h=H) + f'<rect x=".5" y=".5" width="999" height="{H - 1}" rx="18" fill="{t["bg"]}" stroke="{t["line"]}"/>\n' + body + '</svg>')
     body, y, d = '', 18, .15
     for ci, (cat, items) in enumerate(CATS):
         body += f'<text x="24" y="{y + 10}" font-family="{MONO}" font-size="10" font-weight="700" letter-spacing="3" fill="{t["t5"]}">{cat}</text>\n'
@@ -380,18 +389,31 @@ def project(t, i, m=False):
 # ---------------------------------------------------------------- CONTACT
 def contact(t, m=False):
     C, V, P = t['cyan'], t['violet'], t['pink']
-    defs = (f'<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="{C}"/><stop offset=".55" stop-color="{V}"/><stop offset="1" stop-color="{P}"/></linearGradient>'
-            f'<radialGradient id="o"><stop offset="0" stop-color="{V}" stop-opacity=".45"/><stop offset="1" stop-color="{V}" stop-opacity="0"/></radialGradient>')
+    defs = (f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{C}"/><stop offset=".55" stop-color="{V}"/><stop offset="1" stop-color="{P}"/></linearGradient>'
+            f'<linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="{C}" stop-opacity=".15"/><stop offset="1" stop-color="{P}" stop-opacity=".22"/></linearGradient>'
+            f'<radialGradient id="o"><stop offset="0" stop-color="{V}" stop-opacity=".45"/><stop offset="1" stop-color="{V}" stop-opacity="0"/></radialGradient></defs>')
+    emblem = (
+        f'<rect x="-74" y="-74" width="148" height="148" rx="34" fill="{t["page"]}" fill-opacity=".6" stroke="url(#g)" stroke-width="1.5"/>'
+        f'<rect x="-62" y="-62" width="124" height="124" rx="26" fill="url(#g2)" stroke="{t["line"]}" stroke-width="1"/>'
+        f'<path d="M-46 34 Q-12 22 4 4" stroke="{C}" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 6" fill="none" opacity=".75">'
+        f'<animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.6s" repeatCount="indefinite"/></path>'
+        f'<path d="M-38 46 Q-2 32 18 14" stroke="{P}" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 7" fill="none" opacity=".6">'
+        f'<animate attributeName="stroke-dashoffset" from="22" to="0" dur="2.1s" repeatCount="indefinite"/></path>'
+        f'<g><animateTransform attributeName="transform" type="translate" values="0 4;0 -5;0 4" dur="3.6s" repeatCount="indefinite"/>'
+        f'<path d="M-28 4 L30 -24 L10 28 L-2 11 Z" fill="url(#g)" stroke="{t["t1"]}" stroke-width="1.5" stroke-linejoin="round"/>'
+        f'<path d="M-2 11 L30 -24 L4 18" stroke="{t["t1"]}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".85"/></g>'
+        f'<path d="M-42 -36 L-40 -42 L-38 -36 L-32 -34 L-38 -32 L-40 -26 L-42 -32 L-48 -34 Z" fill="{C}">'
+        f'<animate attributeName="opacity" values=".3;1;.3" dur="2.4s" repeatCount="indefinite"/></path>'
+        f'<path d="M40 34 L41.5 29 L43 34 L48 35.5 L43 37 L41.5 42 L40 37 L35 35.5 Z" fill="{P}">'
+        f'<animate attributeName="opacity" values="1;.25;1" dur="2.8s" repeatCount="indefinite"/></path>'
+        f'<circle cx="44" cy="-38" r="3" fill="{t["th"]}"><animate attributeName="opacity" values=".2;.9;.2" dur="2s" repeatCount="indefinite"/></circle>'
+    )
     if not m:
         PAD = 40
-        return (HDR.format(w=1000, h=240 + PAD) + defs + '<clipPath id="c"><rect width="1000" height="240" rx="22"/></clipPath></defs>'
+        return (HDR.format(w=1000, h=240 + PAD) + defs.replace('</defs>', '') + '<clipPath id="c"><rect width="1000" height="240" rx="22"/></clipPath></defs>'
                 f'<g transform="translate(0,{PAD})"><g clip-path="url(#c)"><rect width="1000" height="240" fill="{t["bg"]}"/>'
-                f'<circle cx="860" cy="120" r="230" fill="url(#o)"><animate attributeName="r" values="200;250;200" dur="6s" repeatCount="indefinite"/></circle>'
-                f'<g transform="translate(860,120)"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>'
-                f'<circle r="86" stroke="{C}" stroke-opacity=".4" stroke-dasharray="4 10" stroke-width="1.5"/><circle cx="86" r="5" fill="{C}"/></g>'
-                f'<g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="18s" repeatCount="indefinite"/>'
-                f'<circle r="52" stroke="{P}" stroke-opacity=".45" stroke-width="1.2"/><circle cy="-52" r="4" fill="{P}"/></g>'
-                f'<text y="12" text-anchor="middle" font-size="34" font-family="{SANS}">✉</text></g>'
+                f'<circle cx="855" cy="120" r="230" fill="url(#o)"><animate attributeName="r" values="200;250;200" dur="6s" repeatCount="indefinite"/></circle>'
+                f'<g transform="translate(855,120)">{emblem}</g>'
                 f'<rect y="235" width="1000" height="5" fill="url(#g)"/></g>'
                 f'<rect x=".75" y=".75" width="998.5" height="238.5" rx="21" stroke="{t["line"]}" stroke-width="1.5"/>'
                 f'<text x="48" y="48" font-family="{MONO}" font-size="12" font-weight="700" letter-spacing="3" fill="{C}">LET\'S CONNECT</text>'
@@ -399,14 +421,10 @@ def contact(t, m=False):
                 f'<text x="48" y="162" font-family="{SANS}" font-size="46" font-weight="800" letter-spacing="-1" fill="url(#g)">worth shipping.</text>'
                 f'<text x="48" y="204" font-family="{MONO}" font-size="16" fill="{t["t4"]}">pramodsiriwardhana@outlook.com</text></g></svg>')
     PAD = 26
-    return (HDR.format(w=400, h=190 + PAD) + defs + '<clipPath id="c"><rect width="400" height="190" rx="18"/></clipPath></defs>'
+    return (HDR.format(w=400, h=190 + PAD) + defs.replace('</defs>', '') + '<clipPath id="c"><rect width="400" height="190" rx="18"/></clipPath></defs>'
             f'<g transform="translate(0,{PAD})"><g clip-path="url(#c)"><rect width="400" height="190" fill="{t["bg"]}"/>'
-            f'<circle cx="350" cy="40" r="90" fill="url(#o)"><animate attributeName="r" values="80;100;80" dur="6s" repeatCount="indefinite"/></circle>'
-            f'<g transform="translate(350,38)"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>'
-            f'<circle r="30" stroke="{C}" stroke-opacity=".45" stroke-dasharray="3 7" stroke-width="1.2"/><circle cx="30" r="3.5" fill="{C}"/></g>'
-            f'<g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="18s" repeatCount="indefinite"/>'
-            f'<circle r="18" stroke="{P}" stroke-opacity=".5" stroke-width="1"/><circle cy="-18" r="2.5" fill="{P}"/></g>'
-            f'<text y="6" text-anchor="middle" font-size="16" font-family="{SANS}">✉</text></g>'
+            f'<circle cx="348" cy="44" r="90" fill="url(#o)"><animate attributeName="r" values="80;100;80" dur="6s" repeatCount="indefinite"/></circle>'
+            f'<g transform="translate(348,44) scale(0.42)">{emblem}</g>'
             f'<rect y="186" width="400" height="4" fill="url(#g)"/></g>'
             f'<rect x=".75" y=".75" width="398.5" height="188.5" rx="17" stroke="{t["line"]}" stroke-width="1.5"/>'
             f'<text x="28" y="44" font-family="{MONO}" font-size="10" font-weight="700" letter-spacing="3" fill="{C}">LET\'S CONNECT</text>'
@@ -437,7 +455,7 @@ ASSETS = {
     't-projects': lambda t, m: section(t, 'FEATURED PROJECTS', m),
     'p1': lambda t, m: project(t, 0, m), 'p2': lambda t, m: project(t, 1, m), 'p3': lambda t, m: project(t, 2, m),
     't-stats': lambda t, m: section(t, 'GITHUB PULSE', m),
-    'contact': contact, 'footer': footer}
+    'contact-card': contact, 'footer': footer}
 
 # ---------------------------------------------------------------- README
 BP = '(max-width: 767px)'
